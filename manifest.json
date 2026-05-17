@@ -1,0 +1,44 @@
+{
+  "manifest_version": "0.3",
+  "name": "kagi-mcp",
+  "display_name": "Kagi MCP",
+  "version": "0.0.0",
+  "description": "Kagi Search MCP server for AI agents. Exposes the Kagi v1 Search API as a tool.",
+  "author": {
+    "name": "freeformz",
+    "url": "https://github.com/freeformz"
+  },
+  "user_config": {
+    "kagi_api_key": {
+      "type": "string",
+      "title": "Kagi API Key",
+      "description": "Your Kagi API key. Create one at https://kagi.com/settings/api_keys",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "server": {
+    "type": "binary",
+    "entry_point": "server/kagi-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/server/kagi-mcp",
+      "args": ["mcp"],
+      "env": {
+        "KAGI_API_KEY": "${user_config.kagi_api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "kagi_search",
+      "description": "Search the web via the Kagi Search API"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ]
+  }
+}
